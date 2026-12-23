@@ -1,0 +1,178 @@
+{% extends 'index.html' %}
+
+{% load static %}
+
+{% block title %}
+Product-Detail
+{% endblock %}
+
+{% block body %}
+<style>
+    /* Container Styling */
+    .container {
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        margin: 40px 0;
+        gap: 30px;
+        flex-wrap: wrap;
+    }
+
+    /* Image Box */
+    .image-box {
+        width: 400px;
+        height: 400px;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        transition: transform 0.3s ease;
+    }
+
+    .image-box img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.3s ease;
+    }
+
+    .image-box:hover img {
+        transform: scale(1.1);
+    }
+
+    /* Product Details Box */
+    .product-details {
+        background: linear-gradient(145deg, #ff9f43, #ff6b6b);
+        width: 450px;
+        min-height: 400px;
+        border-radius: 15px;
+        padding: 30px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        color: white;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .product-details:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+    }
+
+    /* Typography */
+    .product-details h2 {
+        font-size: 28px;
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+
+    .product-details h5 {
+        font-size: 20px;
+        font-weight: 600;
+        color: #fff;
+    }
+
+    /* Heart Reviews */
+    #review i {
+        color: #ffc107;
+        font-size: 20px;
+        margin-right: 5px;
+        transition: transform 0.2s ease;
+        cursor: pointer;
+    }
+
+    #review i:hover {
+        transform: scale(1.3);
+    }
+
+    /* Dropdowns and Inputs */
+    select, input[type="number"] {
+        padding: 5px 10px;
+        border-radius: 8px;
+        border: none;
+        outline: none;
+        font-size: 16px;
+        margin-top: 5px;
+    }
+
+    /* Buttons */
+    .add {
+        background-color: #38d39f;
+        color: white;
+        font-weight: bold;
+        padding: 10px 20px;
+        border-radius: 10px;
+        border: none;
+        cursor: pointer;
+        transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    .add:hover {
+        background-color: #2abf84;
+        transform: scale(1.05);
+    }
+
+    /* Responsive */
+    @media (max-width: 1000px) {
+        .container {
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .product-details, .image-box {
+            width: 90%;
+        }
+
+        .product-details {
+            padding: 20px;
+        }
+    }
+</style>
+
+<div class="container">
+    <div class="image-box">
+        <img src="/media/{{product.image}}" alt="{{product.product_name}}">
+    </div>
+    <div class="product-details">
+        <div class="box">
+            <h2 id="name">{{product.product_name}}</h2>
+        </div>
+        <div class="box" id="review">
+            <i class="fa-regular fa-heart"></i>
+            <i class="fa-regular fa-heart"></i>
+            <i class="fa-regular fa-heart"></i>
+            <i class="fa-regular fa-heart"></i>
+            <i class="fa-regular fa-heart"></i>
+        </div>
+        <div class="box" style="display: flex; align-items:center;">
+            <span style="font-size: 20px; margin-right: 10px;">$</span>
+            <h5 id="price">{{product.price}}</h5>
+        </div>
+        <div class="box" style="margin-top: 10px;">
+            <p>Size</p>
+            <select id="size">
+                <option value="XXL">XXL</option>
+                <option value="XL">XL</option>
+                <option value="L" selected>L</option>
+                <option value="M">M</option>
+                <option value="S">S</option>
+            </select>
+        </div>
+        <div class="box" style="margin-top: 10px;">
+            <div class="d-flex align-items-center gap-3">
+                <div>
+                    <p>Qty</p>
+                    <input id="quantity" type="number" max="5" min="1" value="1">
+                </div>
+                <button type="button" class="btn add">Add to Cart</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% if request.user.is_authenticated %}
+<script src="{% static 'script/prod.js' %}"></script>
+{% else %}
+<script src="{% static 'script/prod_1.js' %}"></script>
+{% endif %}
+{% endblock %}
